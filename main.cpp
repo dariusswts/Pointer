@@ -2,6 +2,7 @@
 #include "Adresa.h"
 #include "tipul-pointer.h"
 #include "dereferentiere.h"
+#include "pointer-parametru.h"
 using namespace std;
 
 int main()
@@ -17,6 +18,8 @@ int main()
     //urmarire2_3();
     //int p=0;
     //afiseazaSigur()
-    urmarire2_6();
+    //urmarire2_6();
+    urmarire4_4();
+
     return 0;
 }

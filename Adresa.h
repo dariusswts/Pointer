@@ -111,7 +111,42 @@ void urmarire1_6(){
 
 
 void urmarire1_7(){
+    char c='m'; /// c=m
+    *&c='p'; /// c=p
+    cout<<c<<" "<<sizeof(*&c);
+    /// afisare p 1
+}
 
+void urmarire1_8(){
+    int v[4]={1,2,3,4};
+
+    for(int i=0;i<4;i++){
+        *&v[i]=*&v[i]*10;
+        /// vectorul devine 10 20 30 40
+    }
+
+    cout<<v[0]<<" "<<v[3]; /// afisare 10 40
+}
+
+void urmarire1_9(){
+    int v[5]={5,4,3,2,1};
+    int i=1; /// i=1
+
+    *&v[i+1]=*&v[i]+*&v[i+2];
+    /// v[2]=v[1]+v[3]=4+2=6
+
+    cout<<v[2]; /// afisare 6
+}
+
+
+void urmarire1_10(){
+    double d=2.5; /// d=2.5
+    *&d=*&d*2; /// d=2.5*2=5
+
+    int a=7; /// a=7
+    *&a=*&a/2; /// a=7/2=3
+
+    cout<<d<<" "<<a; /// afisare 5 3
 }
 
 

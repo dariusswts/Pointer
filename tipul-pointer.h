@@ -70,9 +70,45 @@ void urmarire2_6(){
     cout << sizeof(a) + sizeof(b);///afisare 8+8=16 afisare 16
 }
 
+void urmarire2_7(){
+    char c='z'; /// c=z
+    char* pc=&c; /// pc=adresa lui c
+    double d=1; /// d=1
+    double* pd=&d; /// pd=adresa lui d
+
+    cout<<sizeof(c)<<" "<<sizeof(pc)<<" "
+        <<sizeof(d)<<" "<<sizeof(pd);
+    /// afisare 1 8 8 8
+}
+
+void urmarire2_8(){
+    int v[3]={4,5,6}; /// vector cu 3 elemente
+    int* p=&v[0]; /// p=adresa lui v[0]
+    int* q=&v[0]; /// q=adresa lui v[0]
+
+    cout<<(p==q)<<" "<<(p==&v[1]);
+    /// prima adevarata, a doua falsa
+}
+void urmarire2_9(){
+    int x=3; /// x=3
+    int* p=&x; /// p=adresa lui x
+    int* q=nullptr; /// q este nul
+    q=p; /// q=adresa lui x
+    p=nullptr; /// p devine nul
+
+    cout<<(p==nullptr)<<(q==nullptr)<<(q==&x);
+    /// adevarat, fals, adevarat
+}
 
 
+void urmarire2_10(){
+    int x=8; /// x=8
+    int* p=&x; /// p=adresa lui x
+    x=20; /// x=20
 
+    cout<<(p==&x)<<" "<<x;
+    /// adevarat, afisare 1 20
+}
 
 
 
