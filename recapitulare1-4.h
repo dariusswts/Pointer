@@ -385,12 +385,15 @@ void dubleazaCifra(int&n,int cifra,int *nr){
             p=p*10;
             *nr=*nr+1;
         }
+        n/=10;
     }
+    n=nou;
 }
 
 void rezolvare5_2(){
     int n=1213;
     int cifra=1;
+    int nr;
     dubleazaCifra(n,cifra,&nr);
     cout<<"n= "<<n<<" cifre = "<<nr;
 }

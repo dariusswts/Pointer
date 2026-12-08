@@ -12,11 +12,11 @@ void prinPointer(){
 
     int *q=p;  ///declaram inca un pointer *q=p
     *q=100; ///*q=100
-    cout<<"x = "<<x<<" *p= "<<*p<<endl;  ///afisare x=15 si p=15
+    cout<<"x = "<<x<<" *p= "<<*p<<endl;  ///afisare x=100 si p=100
 
     int y=3;
     p=&y;  ///p= adresa lui y;
-    *p=0;  ///
+    *p=0;
     cout<<"x = "<<x<<" y= "<<y<<endl;
 }
 

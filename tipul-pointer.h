@@ -16,7 +16,7 @@ void declarari(){
     double d=2.5;
     double* pd=&d;
 
-    cout<<"sizeof(d)= "<<sizeof(d);
+    cout<<"sizeof(p)= "<<sizeof(p);
     cout<<"sizeof(pd)= "<<sizeof(pd)<<endl;
 ///3
     int* q=nullptr;

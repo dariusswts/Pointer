@@ -21,7 +21,9 @@ int main()
     //afiseazaSigur()
     //urmarire2_6();
     //urmarire4_4();
-    rezolvare3_2();
+    //rezolvare3_2();
+    //prinPointer();
+    rezolvare5_2();
 
 
     return 0;
