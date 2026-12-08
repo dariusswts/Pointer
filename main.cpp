@@ -3,6 +3,7 @@
 #include "tipul-pointer.h"
 #include "dereferentiere.h"
 #include "pointer-parametru.h"
+#include "recapitulare1-4.h"
 using namespace std;
 
 int main()
@@ -19,7 +20,8 @@ int main()
     //int p=0;
     //afiseazaSigur()
     //urmarire2_6();
-    urmarire4_4();
+    //urmarire4_4();
+    rezolvare1();
 
     return 0;
 }

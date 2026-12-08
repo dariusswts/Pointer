@@ -24,6 +24,8 @@
 		<Unit filename="dereferentiere.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="pointer-parametru.h" />
+		<Unit filename="pointer-vectori.h" />
+		<Unit filename="recapitulare1-4.h" />
 		<Unit filename="tipul-pointer.h" />
 		<Unit filename="urmarire.txt" />
 		<Extensions />
