@@ -21,7 +21,8 @@ int main()
     //afiseazaSigur()
     //urmarire2_6();
     //urmarire4_4();
-    rezolvare1();
+    rezolvare3_2();
+
 
     return 0;
 }

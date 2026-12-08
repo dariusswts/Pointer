@@ -67,7 +67,7 @@ Funcția cifraMaxima primește un număr și scrie, prin pointeri, cea mai mare 
 apare.
 */
 
-oid cifraMaxima(int n, int *maxim, int *nr)
+void cifraMaxima3(int n, int *maxim, int *nr)
 {
     *maxim=-1;
     *nr=0;
@@ -91,7 +91,7 @@ oid cifraMaxima(int n, int *maxim, int *nr)
 
 void rezolvare3(){
     int n=59395, maxim, nr;
-    cifraMaxima(n,&maxim,&nr);
+    cifraMaxima3(n,&maxim,&nr);
     cout<<"maxima = "<<maxim<<" apare = "<<nr;
 }
 
@@ -151,7 +151,7 @@ void rezolvare5(){
 
 
 ///6
-void interschimbaRef(int &a, int &b){
+void interschimbaRef6(int &a, int &b){
     int aux=a;
     a=b;
     b=aux;
@@ -159,13 +159,13 @@ void interschimbaRef(int &a, int &b){
 
 void ordoneazaTrei(int &a, int &b, int &c){
     if(a>b){
-        interschimbaRef(a,b);
+        interschimbaRef6(a,b);
     }
     if(a>c){
-        interschimbaRef(a,c);
+        interschimbaRef6(a,c);
     }
     if(b>c){
-        interschimbaRef(b,c);
+        interschimbaRef6(b,c);
     }
 }
 
@@ -178,6 +178,92 @@ void rezolvare6(){
     cout<<"mic = "<<a<<b<<c;
     cout<<" mare = "<<c<<b<<a;
 }
+
+///7
+
+/*
+7.Statistică pe vector
+Funcția statisticaVector primește un vector și numărul de elemente. Prin doi pointeri scrie câte
+numere au suma cifrelor pară și poziția numărului cu cea mai mare sumă a cifrelor (primul, dacă
+sunt mai multe). Suma cifrelor o calculezi cu sumaProdus de la exercițiul 2 din această fișă.
+în main: {123, 45, 99, 10}
+suma para = 2 pozitia = 2
+*/
+
+void statisticaVEctor(int v[],int n,int *nr,int *poz){
+    *nr=0;
+    int maxim=0;
+    int suma,produs;
+    for(int i=0;i<n;i++){
+        sumaProdus(v[i],suma,produs);
+        if(suma%2==0){
+            *nr=*nr+1;
+        }
+        if(suma>maxim){
+            maxim=suma;
+            *poz=i;
+        }
+    }
+}
+
+
+void rezolvare7(){
+    int v[]={123, 45, 99, 10};
+    int nr,poz;
+    statisticaVEctor(v,4,&nr,&poz);
+    cout<<"suma para = "<<nr<<"pozitia = "<<poz;
+}
+
+///8
+/*
+8. Cifre comune
+Funcția cifreComune primește două numere. Prin referință scrie câte cifre distincte apar în
+amândouă și care e cea mai mare dintre ele. Dacă nu au nicio cifră comună, cea mai mare e -1.
+în main: 12345 și 5310, apoi 246 și 135
+comune = 3 maxima = 5
+comune = 0 maxima = -1
+*/
+
+void cifreComune(int a,int b,int &nr,int &maxim){
+    nr=0;
+    maxim=-1;
+    int f1[10]={0};
+    int f2[10]={0};
+    if(a==0){
+        f1[0]=1;
+    }
+    if(b==0){
+        f2[0]=1;
+    }
+
+    while(a!=0){
+        int c=a%10;
+        f1[c]++;
+        a/=10;
+    }
+    while(b!=0){
+        int c=b%10;
+        f2[c]++;
+        b/=10;
+    }
+    for(int i=0;i<10;i++){
+        if(f1[i]>0&&f2[i]>0){
+            nr++;
+            maxim=i;
+        }
+    }
+}
+
+
+void rezolvare8(){
+    int a=12345;
+    int b=5310;
+    int nr,maxim;
+    cifreComune(a,b,nr,maxim);
+    cout<<"comune = "<<nr<<" maxim = "<<maxim;
+}
+
+
 
 
 //////////////////////////////////////////// fisa 2
@@ -195,7 +281,7 @@ void cifreDivizibile3(int n, int *nr, int *s){
         n=n/10;
     }while(n!=0);
 }
-void rezolvare1(){
+void rezolvare1_2(){
     int n=3691, nr, s;
     cifreDivizibile3(n,&nr,&s);
     cout<<"cate = "<<nr<<" suma = "<<s;
@@ -222,7 +308,7 @@ void mediaCifrelor(int n,int &nr,double &media){
     media=suma/nr;
 }
 
-void rezolvare2(){
+void rezolvare2_2(){
     int n=1234;
     int nr;
     double media;
@@ -234,7 +320,29 @@ void vecineEgale(int n,int*nr,int*toate){
     *nr=0;
     *toate=1;
 
-    while(n>=10){}
+    while(n>=10){
+        int c1=n%10;
+        int c2=n/10%10;
+        if(c1==c2){
+            *nr=*nr+1;
+        }
+        else{
+            *toate=0;
+        }
+        n/=10;
+
+    }
+}
+
+void rezolvare3_2(){
+    int n=777;
+    int nr,toate;
+    vecineEgale(n,&nr,&toate);
+    cout<<"perechi = "<<nr<<" toate = "<<toate<<endl;
+
+    n=1122233;
+    vecineEgale(n,&nr,&toate);
+    cout<<"perechi = "<<nr<<" toate = "<<toate;
 }
 
 ///4
@@ -251,12 +359,47 @@ void imparteInDoua(int n,int*st,int*dr){
     *dr=n%p;
 }
 
-void rezolvare4(){
+void rezolvare4_2(){
     int n=123456;
     int st,dr;
     imparteInDoua(n,&st,&dr);
     cout<<"stanga = "<<st<<" dreapta = "<<dr;
 }
+
+
+///5
+
+void dubleazaCifra(int&n,int cifra,int *nr){
+    *nr=0;
+    int nou=0;
+    int p=1;
+    while(n!=0){
+        int c=n%10;
+        if(c==cifra){
+            nou=nou+c*11*p;
+            p=p*100;
+            *nr=*nr+2;
+        }
+        else{
+            nou=nou+c*p;
+            p=p*10;
+            *nr=*nr+1;
+        }
+    }
+}
+
+void rezolvare5_2(){
+    int n=1213;
+    int cifra=1;
+    dubleazaCifra(n,cifra,&nr);
+    cout<<"n= "<<n<<" cifre = "<<nr;
+}
+
+
+
+
+
+
 
 ///6
 void cifreDescrescator(int &n,int*nr){
