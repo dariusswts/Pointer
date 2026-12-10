@@ -25,7 +25,7 @@ int main()
     //urmarire4_4();
     //rezolvare3_2();
     //prinPointer();
-    rezolvare10_1();
+    rezolvare10_4();
 
 
     return 0;
