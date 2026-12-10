@@ -400,15 +400,51 @@ void rezolvare5_2(){
 
 
 
-
-
-
-
 ///6
 void cifreDescrescator(int &n,int*nr){
-    int v[10]={0};
+    int f[10]={0};
+    int v[20];
+    int k=0;
     *nr=0;
+    if(n==0){
+        f[0]=1;
+    }
+    while(n!=0){
+        int c=n%10;
+        v[k]=c;
+        k++;
+        f[c]++;
+        n/=10;
+    }
+
+    for(int i=0;i<10;i++){
+        if(f[i]>0){
+            *nr=*nr+1;
+        }
+    }
+    for(int i=0;i<k-1;i++){
+       for(int j=i+1;j<k;j++){
+          if(v[i]<v[j]){
+            int aux=v[i];
+            v[i]=v[j];
+            v[j]=aux;
+          }
+       }
+    }
+
+    for(int i=0;i<k;i++){
+        n=n*10+v[i];
+    }
 }
+
+
+void rezolvare6_2(){
+    int n=3307;
+    int nr;
+    cifreDescrescator(n,&nr);
+    cout<<"n = "<<n<<" distincte = "<<nr;
+}
+
 
 
 ///7
@@ -421,6 +457,32 @@ void sumaCifrelor(int n,int &suma){
         n/=10;
     }
 }
+
+void ordoneazaDupaSuma(int v[],int n){
+    int s1,s2;
+    for(int i=0;i<n-1;i++){
+        for(int j=i+1;j<n;j++){
+            sumaCifrelor(v[i],s1);
+            sumaCifrelor(v[j],s2);
+            if(s1>s2){
+                interschimbaRef6(v[i],v[j]);
+            }
+        }
+    }
+}
+
+void rezolvare7_2(){
+    int v[]={91, 12, 300, 45};
+    int n=4;
+    ordoneazaDupaSuma(v,n);
+    for(int i=0;i<n;i++){
+        cout<<v[i]<<" ";
+    }
+}
+
+///8
+
+
 
 
 

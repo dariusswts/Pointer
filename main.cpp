@@ -4,6 +4,8 @@
 #include "dereferentiere.h"
 #include "pointer-parametru.h"
 #include "recapitulare1-4.h"
+#include "dinamica.h"
+#include "struct-pointer.h"
 using namespace std;
 
 int main()
@@ -23,7 +25,7 @@ int main()
     //urmarire4_4();
     //rezolvare3_2();
     //prinPointer();
-    rezolvare5_2();
+    rezolvare10_1();
 
 
     return 0;
