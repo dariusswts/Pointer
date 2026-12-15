@@ -22,10 +22,13 @@
 		</Compiler>
 		<Unit filename="Adresa.h" />
 		<Unit filename="dereferentiere.h" />
+		<Unit filename="dinamica.h" />
+		<Unit filename="exerciti-pointer-dinamica.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="pointer-parametru.h" />
 		<Unit filename="pointer-vectori.h" />
 		<Unit filename="recapitulare1-4.h" />
+		<Unit filename="struct-pointer.h" />
 		<Unit filename="tipul-pointer.h" />
 		<Unit filename="urmarire.txt" />
 		<Extensions />

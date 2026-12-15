@@ -54,14 +54,38 @@ void rezolvare10_4(){
 ///10.5
 
 void rezolvare10_5(){
-    Elev a = {"Ana", 7};
-    Elev b = a;
-    Elev* p = &a;
-    b.nota = 1;
-    p->nota = 9;
+    Elev a = {"Ana", 7};/// a= Ana  7      8888
+    Elev b = a; ///b = Ana  7
+    Elev* p = &a;///  p=8888
+    b.nota = 1;/// b= Ana 1;
+    p->nota = 9;/// a= Ana  9
+    cout << a.nota << " " << b.nota;  /// afisare a=9  b=1  9 1
+
+}
+
+///10.6
+void schimba(Elev e) {
+e.nota = 10;
+}
+void schimbaP(Elev* e) {
+e->nota = 10;
+}
+
+
+void rezolvare10_6(){
+    Elev a = {"Ana", 4};
+    Elev b = {"Bob", 4};
+    schimba(a);
+    schimbaP(&b);
     cout << a.nota << " " << b.nota;
 
 }
+
+
+
+
+
+
 
 
 

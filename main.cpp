@@ -6,6 +6,7 @@
 #include "recapitulare1-4.h"
 #include "dinamica.h"
 #include "struct-pointer.h"
+#include "exerciti-pointer-dinamica.h"
 using namespace std;
 
 int main()
@@ -25,7 +26,7 @@ int main()
     //urmarire4_4();
     //rezolvare3_2();
     //prinPointer();
-    rezolvare10_4();
+    rezolvare10_5();
 
 
     return 0;
