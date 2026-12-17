@@ -24,6 +24,7 @@
 		<Unit filename="dereferentiere.h" />
 		<Unit filename="dinamica.h" />
 		<Unit filename="exerciti-pointer-dinamica.h" />
+		<Unit filename="lista.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="pointer-parametru.h" />
 		<Unit filename="pointer-vectori.h" />

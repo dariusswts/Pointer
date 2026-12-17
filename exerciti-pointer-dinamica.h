@@ -1,7 +1,7 @@
 #ifndef EXERCITI-POINTER-DINAMICA_H_INCLUDED
 #define EXERCITI-POINTER-DINAMICA_H_INCLUDED
 #include <iostream>
-
+#include <string.h>
 using namespace std;
 
 ///1
@@ -111,6 +111,41 @@ struct Jucator
     int punctaj;
 };
 
+
+Jucator* creeazaJucator(const char nume[],int punctaj){
+
+    Jucator* j= new Jucator;
+    strcpy(j->nume ,nume);
+    j->punctaj=punctaj;
+
+    return j;
+}
+
+Jucator* castigator(Jucator* a,Jucator* b){
+    if(a->punctaj>=b->punctaj){
+        return a;
+    }else{
+        return b;
+    }
+}
+
+
+
+
+void rez4(){
+    Jucator* a=creeazaJucator("Ana",12);
+    Jucator* b=creeazaJucator("Ion",15);
+    Jucator* c=castigator(a,b);
+    cout<<"Castigator: "<<c->nume<<endl;
+    cout<<a->nume<<" "<<a->punctaj <<endl;
+    cout<<b->nume<<" "<<b->punctaj <<endl;
+
+
+
+}
+
+
+
 ///5
 struct Produs
 {
@@ -159,14 +194,96 @@ void rez5(){
 
 
 ///6
-struct Elev
+/*
+struct Elev6
+{
+    char nume[30];
+    int nota;
+};
+*/
+
+Elev6* celMaiSlab(Elev6 v[], int n){
+    Elev6* p=&v[0];
+    for(int i=0;i<n;i++){
+        if(v[i].nota<p->nota){
+            p=&v[i];
+        }
+    }
+    return p;
+}
+
+
+void rez6(){
+    int n=4;
+    Elev6* v=new Elev6[n];
+
+
+    strcpy(v[0].nume,"Ana");
+    v[0].nota=7;
+
+    strcpy(v[1].nume,"Bob");
+    v[1].nota=9;
+
+    strcpy(v[2].nume,"Cri");
+    v[2].nota = 4;
+
+    strcpy(v[3].nume,"Dan");
+    v[3].nota=9;
+
+    for(int i=0;i<3;i++){
+        Elev6* p =celMaiSlab(v,n);
+        p->nota=p->nota+2;
+        cout<<"restante: "<<p->nume<<" "<<p->nota<<endl;
+    }
+
+
+    for(int i=0;i<n;i++){
+        cout<<v[i].nume<<" "<<v[i].nota<<" | ";
+    }
+
+     delete v;
+}
+
+
+///7
+
+struct Elev6
 {
     char nume[30];
     int nota;
 };
 
-Elev* celMaiSlab(Elev v[], int n){
+
+
+Elev6* adaugaElev(Elev6 *v ,int&n,char nume[],int nota){
+    Elev6 * nou=new Elev[n+1];
+
+    for(int i=0;i<n;i++){
+        nou[i]=v[i];
+    }
+
+    strcpy(nou[n].nume,nume);
+    nou[n].nota=nota;
+    delete nou;
+    n++;
+    return nou;
 }
+
+
+void rez7(){
+    int n=0;
+    v=adaugaElev(v,n,"Ana",7);
+    v=adaugaElev(v,n,"Bob",9);
+    v=adaugaElev(v,n,"Cri",4);
+
+    cout<<n<<" elevi: ";
+
+
+}
+
+
+
+
 
 
 #endif // EXERCITI-POINTER-DINAMICA_H_INCLUDED
